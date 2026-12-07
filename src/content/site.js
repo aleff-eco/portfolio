@@ -25,6 +25,7 @@ export const clients = [
 ];
 
 const projectBase = [
+  { key: "luse", name: "LUSE", img: "/projects/luse.webp", href: "https://luse.devaleff.com/", role: "oss", tags: ["Python", "Rust", "Tauri"] },
   { key: "mexicoApi", name: "México API", img: "/projects/mexicoapi.webp", href: "https://mexico-api.devaleff.com/", role: "oss", tags: ["Node.js", "Express", "MySQL"] },
   { key: "bni", name: "BNI Chiapas", img: "/projects/bni.webp", href: "https://bnimexico.com/es-MX/index", role: "lead", tags: ["Laravel", "Livewire", "MercadoPago"] },
   { key: "drabere", name: "Dra. Bere", img: "/projects/drabere.webp", href: "https://drabere.com/", role: "lead" },
@@ -198,6 +199,7 @@ const es = {
     roles: { oss: "Open source", lead: "Líder técnico", full: "Full-Stack", back: "Backend" },
     alt: (name) => `Captura del proyecto ${name}`,
     lines: {
+      luse: "Uso de Claude Code y Codex en el panel de Linux y la bandeja de Windows.",
       mexicoApi: "API abierta con datos postales y geográficos de todo México.",
       bni: "Membresías, pagos con MercadoPago y reportes para 100+ miembros.",
       drabere: "Sitio y panel que administra el 100 % del contenido de la clínica.",
@@ -453,6 +455,7 @@ const en = {
     roles: { oss: "Open source", lead: "Tech lead", full: "Full-Stack", back: "Backend" },
     alt: (name) => `${name} project screenshot`,
     lines: {
+      luse: "Claude Code and Codex usage in the Linux panel and the Windows tray.",
       mexicoApi: "Open API with postal and geographic data for all of Mexico.",
       bni: "Memberships, MercadoPago payments and reports for 100+ members.",
       drabere: "Website and panel that manages 100% of the clinic's content.",
