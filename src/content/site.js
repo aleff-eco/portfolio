@@ -87,7 +87,7 @@ const es = {
     ogAlt: "Aleff Espinosa — Cloud & DevOps Engineer y arquitecto de software",
     jobTitle: "Tech Lead · Cloud & DevOps Engineer",
     personDescription:
-      "Cloud & DevOps Engineer y arquitecto de software con 5 años de experiencia llevando sistemas a producción en AWS.",
+      "Cloud & DevOps Engineer y arquitecto de software con 5+ años de experiencia llevando sistemas a producción en AWS.",
     services: ["Cloud & DevOps en AWS", "Arquitectura de software", "Desarrollo web y móvil", "Liderazgo técnico"],
   },
   hero: {
@@ -342,7 +342,7 @@ const en = {
     ogAlt: "Aleff Espinosa — Cloud & DevOps Engineer and software architect",
     jobTitle: "Tech Lead · Cloud & DevOps Engineer",
     personDescription:
-      "Cloud & DevOps Engineer and software architect with 5 years of experience taking systems to production on AWS.",
+      "Cloud & DevOps Engineer and software architect with 5+ years of experience taking systems to production on AWS.",
     services: ["Cloud & DevOps on AWS", "Software architecture", "Web and mobile development", "Technical leadership"],
   },
   hero: {

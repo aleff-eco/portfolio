@@ -55,7 +55,7 @@ export function Hero({ t }) {
         </div>
         <div className="stats">
           <div>
-            <p className="big stat-n">5</p>
+            <p className="big stat-n">5+</p>
             <p className="stat-l">{h.stats.years}</p>
           </div>
           <div>
