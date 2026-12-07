@@ -1,16 +1,16 @@
 import { content } from "@/content/site";
 import { getGithubStats } from "@/lib/github";
 import { buildJsonLd } from "@/lib/seo";
-import { About } from "./About";
 import { Career } from "./Career";
+import { Cases } from "./Cases";
 import { Contact } from "./Contact";
 import { ContactFab } from "./ContactFab";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { Projects } from "./Projects";
-import { Skills } from "./Skills";
-import { WhyMe } from "./WhyMe";
+import { Quotes } from "./Quotes";
+import { Services } from "./Services";
 
 export async function Site({ locale }) {
   const t = content[locale];
@@ -24,10 +24,10 @@ export async function Site({ locale }) {
       <Header t={t} stars={github.stars} />
       <main>
         <Hero t={t} />
-        <About t={t} />
-        <WhyMe t={t} />
-        <Skills t={t} />
-        <Projects title={p.title} more={p.more} less={p.less} items={projects} />
+        <Projects title={p.title} sub={p.sub} more={p.more} less={p.less} items={projects} />
+        <Quotes q={t.quotes} />
+        <Cases c={t.cases} />
+        <Services s={t.services} />
         <Career c={t.career} />
         <Contact c={t.contact} />
       </main>

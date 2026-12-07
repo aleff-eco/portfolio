@@ -15,7 +15,7 @@ export function Footer({ t }) {
             <p className="foot-tag">{f.tagline}</p>
           </div>
           <nav aria-label={f.sections}>
-            <p className="caps foot-h">{f.sections}</p>
+            <p className="foot-h">{f.sections}</p>
             <ul>
               {t.nav.map((item) => (
                 <li key={item.id}>
@@ -25,17 +25,17 @@ export function Footer({ t }) {
             </ul>
           </nav>
           <div>
-            <p className="caps foot-h">{f.services}</p>
+            <p className="foot-h">{f.services}</p>
             <ul>
-              {t.why.agreement.modes.map((m, i) => (
-                <li key={m.title}>
-                  <a href={`#acuerdo-${i}`}>{m.title}</a>
+              {t.services.items.map((item) => (
+                <li key={item.title}>
+                  <a href="#servicios">{item.title}</a>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="caps foot-h">{f.contact}</p>
+            <p className="foot-h">{f.contact}</p>
             <ul>
               <li>
                 <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>

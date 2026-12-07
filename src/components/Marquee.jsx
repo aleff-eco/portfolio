@@ -1,60 +1,119 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { Minus, Pause, Play, Plus } from "./icons";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "./icons";
 
-export function Marquee({ clients, roles, slower, faster, pause, play, children }) {
-  const [speed, setSpeed] = useState(2);
+export function Marquee({ clients, roles, label, pause, play }) {
   const [paused, setPaused] = useState(false);
+  const track = useRef(null);
+  const stopped = useRef(false);
   const loop = [...clients, ...clients];
 
+  useEffect(() => {
+    stopped.current = paused;
+  }, [paused]);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    let last = 0;
+    let pos = el.scrollLeft;
+    let holding = false;
+    let resume = 0;
+    const lap = () => {
+      const items = el.querySelectorAll("li");
+      return items[clients.length].offsetLeft - items[0].offsetLeft;
+    };
+    const hold = () => {
+      holding = true;
+      clearTimeout(resume);
+    };
+    const release = (delay) => {
+      clearTimeout(resume);
+      resume = setTimeout(() => {
+        holding = false;
+        pos = el.scrollLeft;
+      }, delay);
+    };
+    const onScroll = () => {
+      if (!holding) return;
+      const width = lap();
+      if (el.scrollLeft > width) el.scrollLeft -= width;
+      else if (el.scrollLeft < 1) el.scrollLeft += width;
+    };
+    const tick = (now) => {
+      const dt = last ? Math.min(now - last, 64) : 0;
+      last = now;
+      if (!holding && !stopped.current) {
+        const width = lap();
+        pos += dt * 0.04;
+        if (pos >= width) pos -= width;
+        el.scrollLeft = pos;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const enter = (e) => e.pointerType === "mouse" && hold();
+    const leave = (e) => e.pointerType === "mouse" && release(0);
+    const blur = () => release(0);
+    const touchEnd = () => release(2500);
+    el.addEventListener("pointerenter", enter);
+    el.addEventListener("pointerleave", leave);
+    el.addEventListener("touchstart", hold, { passive: true });
+    el.addEventListener("touchend", touchEnd);
+    el.addEventListener("focusin", hold);
+    el.addEventListener("focusout", blur);
+    el.addEventListener("scroll", onScroll, { passive: true });
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(resume);
+      el.removeEventListener("pointerenter", enter);
+      el.removeEventListener("pointerleave", leave);
+      el.removeEventListener("touchstart", hold);
+      el.removeEventListener("touchend", touchEnd);
+      el.removeEventListener("focusin", hold);
+      el.removeEventListener("focusout", blur);
+      el.removeEventListener("scroll", onScroll);
+    };
+  }, [clients.length]);
+
   return (
-    <>
+    <div className="clients">
       <div className="clients-head">
-        {children}
-        <div className="speed">
-          <button type="button" className="icon" onClick={() => setSpeed((s) => Math.max(1, s - 1))} aria-label={slower}>
-            <Minus />
-          </button>
-          <span className="caps" style={{ minWidth: "3ch", textAlign: "center", fontVariantNumeric: "tabular-nums" }} aria-live="polite">
-            {speed}×
-          </span>
-          <button type="button" className="icon" onClick={() => setSpeed((s) => Math.min(4, s + 1))} aria-label={faster}>
-            <Plus />
-          </button>
-          <button type="button" className="icon" onClick={() => setPaused((v) => !v)} aria-label={paused ? play : pause} aria-pressed={paused}>
-            {paused ? <Play /> : <Pause />}
-          </button>
-        </div>
+        <p className="clients-l">{label}</p>
+        <button type="button" className="icon" onClick={() => setPaused((v) => !v)} aria-label={paused ? play : pause} aria-pressed={paused}>
+          {paused ? <Play /> : <Pause />}
+        </button>
       </div>
-      <div className="mq bleed">
-        <ul className="marquee" style={{ animationDuration: `${Math.round(70 / speed)}s`, animationPlayState: paused ? "paused" : undefined }}>
+      <div ref={track} className="mq bleed">
+        <ul className="marquee">
           {loop.map((client, i) => {
             const copy = i >= clients.length;
             const role = client.role ? roles[client.role] : null;
             const body = (
               <>
-                <Image src={client.logo} alt={client.name} fill sizes="(min-width: 1800px) 380px, 260px" unoptimized={client.logo.endsWith(".svg")} />
+                <Image src={client.logo} alt={client.name} fill sizes="200px" unoptimized={client.logo.endsWith(".svg")} />
                 <span className="logo-tip" aria-hidden="true">
                   <span className="logo-tip-n">{client.name}</span>
                   {role?.split(" · ").map((r) => (
-                    <span key={r} className="caps logo-tip-r">
+                    <span key={r} className="logo-tip-r">
                       {r}
                     </span>
                   ))}
                 </span>
               </>
             );
-            const label = role ? `${client.name} — ${role}` : client.name;
+            const name = role ? `${client.name} — ${role}` : client.name;
             return (
               <li key={`${client.name}-${i}`} aria-hidden={copy || undefined}>
                 {client.href ? (
-                  <a className="logo-cell glow" href={client.href} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined} aria-label={label}>
+                  <a className="logo-cell glow" href={client.href} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined} aria-label={name}>
                     {body}
                   </a>
                 ) : (
-                  <div className="logo-cell glow" tabIndex={copy ? -1 : 0} role="img" aria-label={label}>
+                  <div className="logo-cell glow" tabIndex={copy ? -1 : 0} role="img" aria-label={name}>
                     {body}
                   </div>
                 )}
@@ -63,6 +122,6 @@ export function Marquee({ clients, roles, slower, faster, pause, play, children 
           })}
         </ul>
       </div>
-    </>
+    </div>
   );
 }

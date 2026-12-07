@@ -18,7 +18,6 @@ export const ArrowRight = (p) => <Icon d="M5 12h14M13 6l6 6-6 6" {...p} />;
 export const ArrowDown = (p) => <Icon d="M12 5v14M6 13l6 6 6-6" {...p} />;
 export const ArrowUp = (p) => <Icon d="M12 19V5M6 11l6-6 6 6" {...p} />;
 export const Plus = (p) => <Icon d="M12 5v14M5 12h14" {...p} />;
-export const Minus = (p) => <Icon d="M5 12h14" {...p} />;
 export const Pause = (p) => <Icon d="M9 6v12M15 6v12" {...p} />;
 export const Play = (p) => <Icon d="M8 5.5v13l11-6.5z" {...p} />;
 export const ChevronDown = (p) => <Icon d="M6 9l6 6 6-6" {...p} />;
@@ -36,24 +35,6 @@ export const Github = (p) => (
   />
 );
 
-export const Rocket = (p) => (
-  <Icon
-    width={1.8}
-    size={20}
-    d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2zM9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"
-    {...p}
-  />
-);
-export const Compass = (p) => <Icon width={1.8} size={20} d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z" {...p} />;
-export const Cloud = (p) => <Icon width={1.8} size={20} d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z" {...p} />;
-export const Buoy = (p) => (
-  <Icon
-    width={1.8}
-    size={20}
-    d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.93 4.93l4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"
-    {...p}
-  />
-);
 
 export function LogoMark({ className }) {
   return (
@@ -67,14 +48,6 @@ export function Scribble({ className }) {
   return (
     <svg className={`scribble ${className ?? ""}`} aria-hidden="true" viewBox="0 0 300 24" preserveAspectRatio="none">
       <path pathLength="1" d="M4 14 C 60 4, 140 22, 296 8" />
-    </svg>
-  );
-}
-
-export function ScribbleCircle() {
-  return (
-    <svg className="scribble" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-      <path pathLength="1" d="M52 6 C 22 4, 6 26, 8 50 C 10 78, 40 96, 66 90 C 92 84, 98 54, 90 32 C 82 12, 58 2, 36 10" />
     </svg>
   );
 }

@@ -33,6 +33,7 @@ export function Header({ t, stars }) {
           <LangSwitch locale={t.locale} label={t.other.label} />
           <ThemeToggle label={t.ui.themeLabel} />
         </div>
+        <span className="hdr-prog" aria-hidden="true" />
       </div>
     </header>
   );

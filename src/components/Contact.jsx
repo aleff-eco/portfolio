@@ -8,19 +8,8 @@ export function Contact({ c }) {
   const [sending, setSending] = useState(false);
   const [toast, setToast] = useState(null);
   const timer = useRef(null);
-  const message = useRef(null);
 
   useEffect(() => () => clearTimeout(timer.current), []);
-
-  useEffect(() => {
-    const prefill = (event) => {
-      if (!message.current) return;
-      message.current.value = event.detail;
-      message.current.focus({ preventScroll: true });
-    };
-    window.addEventListener("contact:prefill", prefill);
-    return () => window.removeEventListener("contact:prefill", prefill);
-  }, []);
 
   const notify = (ok) => {
     clearTimeout(timer.current);
@@ -66,13 +55,10 @@ export function Contact({ c }) {
           <div className="contact-copy">
             <h2 className="big contact-t">{c.title}</h2>
             <p className="contact-sub">{c.sub}</p>
-            <p className="caps" style={{ marginTop: "0.6em" }}>
-              {c.contactMe}
-            </p>
             <a className="contact-mail" href={`mailto:${LINKS.email}`}>
               {LINKS.email}
             </a>
-            <div className="caps contact-links">
+            <div className="contact-links">
               <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
                 LinkedIn ↗
               </a>
@@ -82,23 +68,34 @@ export function Contact({ c }) {
             </div>
           </div>
           <form className="form" onSubmit={submit}>
+            <fieldset className="reasons">
+              <legend>{c.reasonLabel}</legend>
+              <div className="chips">
+                {c.reasons.map((r, i) => (
+                  <label key={r} className="chip">
+                    <input type="radio" name="motivo" value={r} defaultChecked={i === 0} />
+                    {r}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <div className="field">
-              <label htmlFor="c-name" className="caps">
+              <label htmlFor="c-name">
                 {c.name}
               </label>
               <input id="c-name" name="name" type="text" autoComplete="name" required />
             </div>
             <div className="field">
-              <label htmlFor="c-mail" className="caps">
+              <label htmlFor="c-mail">
                 {c.email}
               </label>
               <input id="c-mail" name="email" type="email" autoComplete="email" required />
             </div>
             <div className="field">
-              <label htmlFor="c-msg" className="caps">
+              <label htmlFor="c-msg">
                 {c.message}
               </label>
-              <textarea ref={message} id="c-msg" name="message" rows={3} required />
+              <textarea id="c-msg" name="message" rows={3} required />
             </div>
             <input type="text" name="_honey" className="sr-only" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <button type="submit" className="btn btn-main" style={{ alignSelf: "flex-start" }} disabled={sending}>

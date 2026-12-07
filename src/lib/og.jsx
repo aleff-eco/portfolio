@@ -61,9 +61,9 @@ export async function renderOg(locale) {
               <span>Espinosa.</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", marginTop: 30, fontWeight: 600, fontSize: 36, letterSpacing: -1, lineHeight: 1.2 }}>
-              <span>{t.why.titleA}</span>
+              <span>{t.seo.ogLineA}</span>
               <div style={{ display: "flex", flexDirection: "column", alignSelf: "flex-start", color: C.blue }}>
-                <span>{t.why.titleB}</span>
+                <span>{t.seo.ogLineB}</span>
                 <div style={{ height: 5, marginTop: 4, borderRadius: 999, background: C.cyan }} />
               </div>
             </div>

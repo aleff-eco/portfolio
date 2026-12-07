@@ -6,14 +6,14 @@ import { ArrowRight, Plus } from "./icons";
 
 const VISIBLE = 4;
 
-export function Projects({ title, more, less, items }) {
+export function Projects({ title, sub, more, less, items }) {
   const [all, setAll] = useState(false);
   return (
-    <section id="proyectos" className="sec">
+    <section id="proyectos" className="sec band">
       <div className="wrap">
         <div className="sec-head">
-          <span className="dot fill-blue">04</span>
           <h2 className="big h-sec">{title}</h2>
+          <p className="sec-sub">{sub}</p>
         </div>
         <div className="cards" id="project-list">
           {items.map((p, i) => (
@@ -26,12 +26,10 @@ export function Projects({ title, more, less, items }) {
               </div>
               <div className="card-meta">
                 <h3 className="card-t">{p.name}</h3>
-                <span className="caps muted">
-                  {p.role}
-                </span>
+                <span className="card-r">{p.role}</span>
               </div>
               <p className="card-x">{p.line}</p>
-              {p.tags && <p className="tools">{p.tags.join(" · ")}</p>}
+              {p.tags && <p className="tools">{p.tags.join(", ")}</p>}
             </a>
           ))}
         </div>

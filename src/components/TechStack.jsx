@@ -16,7 +16,7 @@ export function TechStack({ openLabel, closeLabel, cols }) {
       <div id="tech-panel" className="tech-panel" hidden={!open}>
         {cols.map((col) => (
           <div key={col.title}>
-            <p className="caps tech-h">
+            <p className="tech-h">
               <span className={`tone-${col.tone}`} />
               {col.title}
             </p>

@@ -1,4 +1,4 @@
-import { Caveat, Inter, Oswald, Sora } from "next/font/google";
+import { Inter, Oswald, Sora } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ClientProviders } from "@/components/ClientProviders";
 import { SITE_URL } from "@/content/site";
@@ -7,7 +7,6 @@ import "./globals.css";
 const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const oswald = Oswald({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-oswald", display: "swap", preload: false });
-const caveat = Caveat({ subsets: ["latin"], weight: ["700"], variable: "--font-caveat", display: "swap", preload: false });
 
 export const viewport = {
   width: "device-width",
@@ -35,7 +34,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es-MX" className={`${sora.variable} ${inter.variable} ${oswald.variable} ${caveat.variable}`} suppressHydrationWarning>
+    <html lang="es-MX" className={`${sora.variable} ${inter.variable} ${oswald.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

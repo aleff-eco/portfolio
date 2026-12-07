@@ -1,10 +1,14 @@
 import Image from "next/image";
 import { clients } from "@/content/site";
-import { ArrowDown, ArrowRight, Scribble, ScribbleCircle } from "./icons";
+import { ArrowDown, ArrowRight, Scribble } from "./icons";
+import { Marquee } from "./Marquee";
 import { Typed } from "./Typed";
 
-const TRUSTED = ["UNINNOVA · Universidad del País Innova", "KUXPRO", "BNI Chiapas", "FLDCH", "INEF", "REICHSTAG"];
-const trusted = clients.filter((c) => TRUSTED.includes(c.name));
+const ORBIT = [
+  ["AWS", "tag-a"],
+  ["CI/CD", "tag-b"],
+  ["Docker", "tag-c"],
+];
 
 export function Hero({ t }) {
   const h = t.hero;
@@ -14,8 +18,8 @@ export function Hero({ t }) {
       <div className="wrap hero-in">
         <div className="hero">
           <div className="hero-copy">
+            <p className="eyebrow">{h.eyebrow}</p>
             <h1 className="h1">
-              <span className="caps eyebrow">{h.eyebrow}</span>
               <span className="big hello">
                 {h.hello1}
                 <br />
@@ -26,6 +30,7 @@ export function Hero({ t }) {
               </span>
             </h1>
             <Typed words={h.words} />
+            <p className="hero-sub">{h.sub}</p>
             <div className="ctas">
               <a href="#contacto" className="btn btn-main">
                 {h.cta}
@@ -51,6 +56,11 @@ export function Hero({ t }) {
             </div>
             <div className="orb orb-ink float fill-ink cut" />
             <div className="orb orb-cyan fill-cyan" />
+            {ORBIT.map(([label, pos]) => (
+              <span key={label} className={`orb-tag ${pos}`}>
+                {label}
+              </span>
+            ))}
           </div>
         </div>
         <div className="stats">
@@ -63,10 +73,7 @@ export function Hero({ t }) {
             <p className="stat-l">{h.stats.systems}</p>
           </div>
           <div>
-            <p className="big stat-n">
-              100%
-              <ScribbleCircle />
-            </p>
+            <p className="big stat-n">100%</p>
             <p className="stat-l">{h.stats.deadlines}</p>
           </div>
           <div>
@@ -74,16 +81,7 @@ export function Hero({ t }) {
             <p className="stat-l">{h.stats.certs}</p>
           </div>
         </div>
-        <div className="trust">
-          <p className="caps muted">{h.trust}</p>
-          <ul>
-            {trusted.map((c) => (
-              <li key={c.name}>
-                <Image src={c.logo} alt={c.name} fill sizes="140px" unoptimized={c.logo.endsWith(".svg")} />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Marquee clients={clients} roles={t.clients.roles} label={t.clients.label} pause={t.clients.pause} play={t.clients.play} />
       </div>
     </section>
   );
