@@ -60,6 +60,11 @@ export const certs = [
   { provider: "Cisco Networking Academy", name: "Cyber Threat Management", year: "2023", img: "/certs/cisco-threat.webp" },
 ];
 
+export const certsWip = [
+  { name: "Solutions Architect", level: "Associate", code: "SAA" },
+  { name: "DevOps Engineer", level: "Professional", code: "DOP" },
+];
+
 const es = {
   locale: "es",
   path: "/",
@@ -130,13 +135,13 @@ const es = {
       {
         org: "UNINNOVA",
         title: "Seguridad corregida de raíz, sin detener el servidor ni un segundo.",
-        problem: "Al integrar las APIs de la app institucional encontré vulnerabilidades en los sistemas existentes que un atacante podía aprovechar.",
-        work: "Pausé el desarrollo de las APIs y propuse al equipo un plan de corrección en 3 épicas por etapas. Construí un entorno de staging para trabajar sin riesgo y corregí de raíz, sin parches, con pruebas automáticas y monitoreo de salud del servidor.",
-        result: "Todo quedó resuelto en menos de un mes: servicios actualizados y estables, mejoras medibles y menor gasto en la nube.",
+        problem: "Al construir las APIs de la app institucional realicé una auditoría de seguridad completa de los sistemas y encontré vulnerabilidades que un atacante podía aprovechar.",
+        work: "Me reuní con el equipo y propuse un plan de 3 épicas separadas en etapas. Construí un entorno de staging para trabajar sin riesgo y corregí de raíz, sin parches, con pruebas automáticas y monitoreo de salud del servidor.",
+        result: "Todo resuelto en menos de un mes: servicios actualizados y estables, mejoras medibles, despliegues y pruebas automatizados a producción y, de paso, un ahorro de casi el 50 % en AWS.",
         figures: [
-          { n: "3", l: "épicas por etapas" },
           { n: "0 s", l: "de servidor detenido" },
           { n: "< 1 mes", l: "de principio a fin" },
+          { n: "~50 %", l: "de ahorro en AWS" },
         ],
       },
       {
@@ -156,7 +161,8 @@ const es = {
     ],
   },
   quotes: {
-    label: "Testimonios",
+    title: "Testimonios.",
+    sub: "Lo que dicen quienes ya trabajaron conmigo.",
     items: [
       { text: "El sistema es excelente: resolvimos toda la gestión con una sola aplicación.", who: "Encuentro de Saberes · Ciencias 26", role: "Gestor de sede Chiapas", logo: "/experience/ciencias26.webp" },
       { text: "Tengo la visión de un proyecto para crecer junto a las escuelas de México, y con el inge ya vemos avance real.", who: "KUXPRO", role: "Propietario", logo: "/experience/kuxpro-mark.svg" },
@@ -189,7 +195,7 @@ const es = {
     title: "Trayectoria.",
     hint: "Elige una etapa para ver mi rol y resultados.",
     certsTitle: "Certificaciones",
-    certNext: "En preparación: AWS Certified Solutions Architect – Associate",
+    certWip: "En proceso",
     items: [
       {
         when: "2026 —",
@@ -360,13 +366,13 @@ const en = {
       {
         org: "UNINNOVA",
         title: "Security fixed at the root, without stopping the server for a second.",
-        problem: "While integrating the APIs for the institutional app, I found vulnerabilities in the existing systems that an attacker could exploit.",
-        work: "I paused the API work and proposed a staged remediation plan in 3 epics to the team. I built a staging environment to work without risk and fixed every issue at the root, not with patches, adding automated tests and server health monitoring.",
-        result: "Everything was solved in under a month: updated and stable services, measurable improvements and lower cloud spend.",
+        problem: "While building the APIs for the institutional app, I ran a full security audit of the systems and found vulnerabilities an attacker could exploit.",
+        work: "I met with the team and proposed a plan of 3 separate epics, delivered in stages. I built a staging environment to work without risk and fixed every issue at the root, not with patches, adding automated tests and server health monitoring.",
+        result: "Everything was solved in under a month: updated, stable services, measurable improvements, automated testing and deployments to production and, along the way, nearly 50% savings on AWS.",
         figures: [
-          { n: "3", l: "staged epics" },
           { n: "0 s", l: "of server downtime" },
           { n: "< 1 mo", l: "start to finish" },
+          { n: "~50%", l: "saved on AWS" },
         ],
       },
       {
@@ -386,7 +392,8 @@ const en = {
     ],
   },
   quotes: {
-    label: "Testimonials",
+    title: "Testimonials.",
+    sub: "What people who have worked with me say.",
     items: [
       { text: "The system is excellent: we solved all of our management with a single app.", who: "Encuentro de Saberes · Ciencias 26", role: "Chiapas venue manager", logo: "/experience/ciencias26.webp" },
       { text: "I have a vision for a project that grows alongside Mexico's schools, and with Aleff we're already seeing real progress.", who: "KUXPRO", role: "Owner", logo: "/experience/kuxpro-mark.svg" },
@@ -419,7 +426,7 @@ const en = {
     title: "Career.",
     hint: "Pick a stage to see my role and results.",
     certsTitle: "Certifications",
-    certNext: "In preparation: AWS Certified Solutions Architect – Associate",
+    certWip: "In progress",
     items: [
       {
         when: "2026 —",

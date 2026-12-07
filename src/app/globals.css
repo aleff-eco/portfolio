@@ -211,7 +211,7 @@ a.seg-i:active { transform: translateY(2px); }
 .logo-cell:hover .logo-tip, .logo-cell:focus-visible .logo-tip { opacity: 1; }
 .logo-tip-n { font-family: var(--f-sora); font-size: 14px; font-weight: 700; line-height: 1.25; color: #151d2a; }
 .logo-tip-r { font-size: 12px; font-weight: 500; line-height: 1.3; color: #2b439d; }
-.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: 24px; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .quote { display: flex; flex-direction: column; gap: 20px; margin: 0; padding: clamp(28px, 2.4vw, 64px); border: 1px solid var(--hair); border-radius: var(--radius); background: var(--paper); box-shadow: 0 20px 44px -28px var(--shade); }
 .quote { position: relative; }
 .quote blockquote { margin: 0; font-family: var(--f-sora); font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.35; text-wrap: pretty; }
@@ -297,7 +297,15 @@ a.seg-i:active { transform: translateY(2px); }
 .cert img { width: clamp(72px, 6vw, 96px); height: auto; margin-bottom: 6px; filter: drop-shadow(0 10px 14px var(--shade)); }
 .cert-n { font-family: var(--f-sora); font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
 .cert-p { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
-.cert-next { margin-top: 28px; font-size: 15px; color: var(--ink-2); }
+.cert-wip { width: clamp(72px, 6vw, 96px); height: auto; margin-bottom: 6px; overflow: visible; filter: drop-shadow(0 10px 14px var(--shade)); }
+.cert-wip-hex { fill: var(--paper); stroke: var(--cyan); stroke-width: 1.5; stroke-dasharray: 4 3; stroke-linejoin: round; }
+.cert-wip text { font-family: var(--f-sora); text-anchor: middle; dominant-baseline: central; }
+.cert-wip-p { font-size: 8px; font-weight: 600; fill: var(--ink-2); }
+.cert-wip-c { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; fill: var(--cyan-ink); }
+.cert-wip-band { fill: var(--blue); }
+.cert-wip-l { font-size: 6.5px; font-weight: 700; fill: var(--on-blue); }
+.cert-s { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; padding: 3px 10px; border: 1px solid var(--hair); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.cert-s::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); }
 
 .contact { position: relative; overflow: hidden; background: var(--blue); color: var(--on-blue); }
 .contact-ring { position: absolute; right: -12vw; top: -12vw; width: 36vw; height: 36vw; border-radius: 50%; border: 2px dashed oklch(0.98 0.004 255 / 0.35); }
@@ -369,6 +377,7 @@ a.seg-i:active { transform: translateY(2px); }
   .orbit { animation: spin 40s linear infinite; }
   .float { animation: float 7s ease-in-out infinite; }
   .tech-panel { animation: drop 0.22s var(--ease); }
+  .cert-wip-hex { animation: march 2.4s linear infinite; }
 }
 
 @keyframes rise-in { from { opacity: 0; translate: 0 var(--rise, 40px); } }
@@ -384,6 +393,7 @@ a.seg-i:active { transform: translateY(2px); }
 @keyframes sink { to { translate: 0 2.4em; } }
 @keyframes settle { from { scale: 1.14; } }
 @keyframes grow-x { from { scale: 0 1; } }
+@keyframes march { to { stroke-dashoffset: -14; } }
 
 .hdr-prog { display: none; }
 
@@ -419,7 +429,7 @@ a.seg-i:active { transform: translateY(2px); }
     .orbs .orb-cyan { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
 
     .h-sec, .contact-t { animation: mask-in var(--ease) both; animation-timeline: view(); animation-range: entry 0% entry 34vh; }
-    .sec-sub, .more-row, .card, .quote, .svc-t, .svc-b, .case-org, .case-t, .case-figs li, .case-body > div, .certs-t, .cert, .cert-next, .contact-sub, .contact-mail, .contact-links, .form {
+    .sec-sub, .more-row, .card, .quote, .svc-t, .svc-b, .case-org, .case-t, .case-figs li, .case-body > div, .certs-t, .cert, .contact-sub, .contact-mail, .contact-links, .form {
       animation: rise-in var(--ease) both;
       animation-timeline: view();
       animation-range: entry calc(var(--d, 0) * 4vh) entry calc(30vh + var(--d, 0) * 4vh);

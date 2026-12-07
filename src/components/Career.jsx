@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { certs } from "@/content/site";
+import { certs, certsWip } from "@/content/site";
+
+const HEX = "M40 4 72 22v40L40 80 8 62V22Z";
 
 export function Career({ c }) {
   const [open, setOpen] = useState(0);
@@ -58,8 +60,25 @@ export function Career({ c }) {
                 </span>
               </li>
             ))}
+            {certsWip.map((cert) => (
+              <li key={cert.code} className="cert">
+                <svg className="cert-wip" viewBox="0 0 80 84" aria-hidden="true">
+                  <clipPath id={`hex-${cert.code}`}>
+                    <path d={HEX} />
+                  </clipPath>
+                  <path className="cert-wip-hex" d={HEX} />
+                  <text x="40" y="27" className="cert-wip-p">AWS</text>
+                  <text x="40" y="42" className="cert-wip-c">{cert.code}</text>
+                  <rect className="cert-wip-band" x="0" y="53" width="80" height="13" clipPath={`url(#hex-${cert.code})`} />
+                  <text x="40" y="59.5" className="cert-wip-l">{cert.level}</text>
+                </svg>
+                <span className="cert-n">
+                  AWS {cert.name} – {cert.level}
+                </span>
+                <span className="cert-s">{c.certWip}</span>
+              </li>
+            ))}
           </ul>
-          <p className="cert-next">{c.certNext}</p>
         </div>
       </div>
     </section>

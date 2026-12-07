@@ -2,8 +2,12 @@ import Image from "next/image";
 
 export function Quotes({ q }) {
   return (
-    <section className="sec" aria-label={q.label}>
+    <section className="sec">
       <div className="wrap">
+        <div className="sec-head">
+          <h2 className="big h-sec">{q.title}</h2>
+          <p className="sec-sub">{q.sub}</p>
+        </div>
         <div className="quotes">
           {q.items.map((item) => (
             <figure key={item.who} className="quote">
