@@ -87,7 +87,7 @@ const es = {
     ogAlt: "Aleff Espinosa — Cloud & DevOps Engineer y arquitecto de software",
     jobTitle: "Tech Lead · Cloud & DevOps Engineer",
     personDescription:
-      "Cloud & DevOps Engineer y arquitecto de software con 4+ años llevando sistemas a producción en AWS.",
+      "Cloud & DevOps Engineer y arquitecto de software con 5 años de experiencia llevando sistemas a producción en AWS.",
     services: ["Cloud & DevOps en AWS", "Arquitectura de software", "Desarrollo web y móvil", "Liderazgo técnico"],
   },
   hero: {
@@ -97,7 +97,7 @@ const es = {
     words: ["Cloud & DevOps Engineer", "Arquitecto de software", "Full-Stack Laravel"],
     cta: "Contáctame",
     cta2: "Proyectos",
-    stats: { years: "años en producción", systems: "sistemas en producción", deadlines: "plazos cumplidos", certs: "certificaciones" },
+    stats: { years: "años de experiencia", systems: "sistemas en producción", deadlines: "plazos cumplidos", certs: "certificaciones" },
     trust: "Confían en mi trabajo",
   },
   about: {
@@ -342,7 +342,7 @@ const en = {
     ogAlt: "Aleff Espinosa — Cloud & DevOps Engineer and software architect",
     jobTitle: "Tech Lead · Cloud & DevOps Engineer",
     personDescription:
-      "Cloud & DevOps Engineer and software architect with 4+ years taking systems to production on AWS.",
+      "Cloud & DevOps Engineer and software architect with 5 years of experience taking systems to production on AWS.",
     services: ["Cloud & DevOps on AWS", "Software architecture", "Web and mobile development", "Technical leadership"],
   },
   hero: {
@@ -352,7 +352,7 @@ const en = {
     words: ["Cloud & DevOps Engineer", "Software architect", "Full-Stack Laravel"],
     cta: "Contact me",
     cta2: "Projects",
-    stats: { years: "years in production", systems: "systems in production", deadlines: "deadlines met", certs: "certifications" },
+    stats: { years: "years of experience", systems: "systems in production", deadlines: "deadlines met", certs: "certifications" },
     trust: "Trusted by",
   },
   about: {
