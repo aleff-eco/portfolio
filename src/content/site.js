@@ -257,7 +257,7 @@ const es = {
         ],
       },
       {
-        when: "2022 – 23",
+        when: "2022 – 24",
         org: "WAX Revolution",
         role: "Full-Stack",
         sn: "4",
@@ -506,7 +506,7 @@ const en = {
         ],
       },
       {
-        when: "2022 – 23",
+        when: "2022 – 24",
         org: "WAX Revolution",
         role: "Full-Stack",
         sn: "4",
