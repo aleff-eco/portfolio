@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { clients } from "@/content/site";
+import { waves } from "@/lib/waves";
 import { ArrowDown, ArrowRight, Scribble } from "./icons";
 import { Marquee } from "./Marquee";
 import { Typed } from "./Typed";
@@ -14,17 +15,16 @@ export function Hero({ t }) {
   const h = t.hero;
   return (
     <section id="inicio" className="hero-sec">
-      <div className="swiss" aria-hidden="true" />
       <div className="wrap hero-in">
         <div className="hero">
           <div className="hero-copy">
             <p className="eyebrow">{h.eyebrow}</p>
             <h1 className="h1">
               <span className="big hello">
-                {h.hello1}
+                {h.title1}
                 <br />
                 <span className="under">
-                  {h.hello2}
+                  {h.title2}
                   <Scribble />
                 </span>
               </span>
@@ -47,6 +47,11 @@ export function Hero({ t }) {
             </div>
           </div>
           <div className="orbs" aria-hidden="true">
+            <svg className="waves" viewBox="-900 -900 1800 1800">
+              {waves.map((w, i) => (
+                <path key={w.apex} d={w.d} strokeDasharray={w.dashed ? "2 14" : undefined} style={{ "--o": w.opacity, "--d": i }} />
+              ))}
+            </svg>
             <div className="orb orb-disc fill-blue cut" />
             <div className="orb orb-ring orbit">
               <span />
@@ -64,22 +69,12 @@ export function Hero({ t }) {
           </div>
         </div>
         <div className="stats">
-          <div>
-            <p className="big stat-n">5+</p>
-            <p className="stat-l">{h.stats.years}</p>
-          </div>
-          <div>
-            <p className="big stat-n">30+</p>
-            <p className="stat-l">{h.stats.systems}</p>
-          </div>
-          <div>
-            <p className="big stat-n">100%</p>
-            <p className="stat-l">{h.stats.deadlines}</p>
-          </div>
-          <div>
-            <p className="big stat-n">6</p>
-            <p className="stat-l">{h.stats.certs}</p>
-          </div>
+          {h.stats.map((s) => (
+            <div key={s.l}>
+              <p className="big stat-n">{s.n}</p>
+              <p className="stat-l">{s.l}</p>
+            </div>
+          ))}
         </div>
         <Marquee clients={clients} roles={t.clients.roles} label={t.clients.label} pause={t.clients.pause} play={t.clients.play} />
       </div>

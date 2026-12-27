@@ -3,40 +3,41 @@ export const SITE_URL = "https://www.devaleff.com";
 export const LINKS = {
   github: "https://github.com/aleff-eco",
   linkedin: "https://www.linkedin.com/in/aleff-espinosa-cordova/",
-  email: "dev.aleffec@gmail.com",
   mexicoApi: "https://mexico-api.devaleff.com/",
+  whatsapp: "",
+  agenda: "",
 };
 
 export const clients = [
-  { name: "UNINNOVA · Universidad del País Innova", logo: "/experience/uninnova.webp", role: "senior" },
+  { name: "UNINNOVA · Universidad del País Innova", logo: "/experience/uninnova.webp", role: "tech" },
   { name: "Encuentro de Saberes · Ciencias 26", logo: "/experience/ciencias26.webp", role: "senior" },
   { name: "KUXPRO", logo: "/experience/kuxpro.svg", href: "https://kuxpro.mx/", role: "lead" },
-  { name: "LUSE", logo: "/experience/luse.svg", href: "https://luse.devaleff.com/" },
-  { name: "México API", logo: "/experience/mexicoapi.webp", href: "https://mexico-api.devaleff.com/" },
-  { name: "BNI Chiapas", logo: "/experience/bni-chiapas.webp", href: "https://bnimexico.com/es-MX/index" },
+  { name: "BNI Chiapas", logo: "/experience/bni-chiapas.webp" },
   { name: "FLDCH", logo: "/experience/FLDCH.webp", href: "https://fldch.edu.mx/" },
   { name: "INEF", logo: "/experience/INEF-BLACK.webp", href: "https://inef.edu.mx/" },
-  { name: "Dra. Bere", logo: "/experience/bere.svg", href: "https://drabere.com/" },
-  { name: "Romo Tours", logo: "/experience/romo.webp", href: "http://romotours.com/" },
+  { name: "Dra. Bere", logo: "/experience/bere.svg" },
+  { name: "Romo Tours", logo: "/experience/romo.webp" },
   { name: "Rufino Tamayo", logo: "/experience/rufino.webp", href: "https://www.rufinotamayo.edu.mx/" },
   { name: "Grupo Dental San Ángel", logo: "/experience/dental.webp", href: "https://www.instagram.com/grupodentalsanangel" },
   { name: "REICHSTAG", logo: "/experience/reichstag.webp", href: "https://reichstag.com.mx/" },
-  { name: "D BeefMax", logo: "/experience/dbeef.webp", href: "https://dbeefmaxboutique.com/" },
+  { name: "D BeefMax", logo: "/experience/dbeef.webp" },
   { name: "Wax Revolution", logo: "/experience/wax.avif", href: "https://waxrevolution.com/" },
 ];
 
 const projectBase = [
   { key: "luse", name: "LUSE", img: "/projects/luse.webp", href: "https://luse.devaleff.com/", role: "oss", tags: ["Python", "Rust", "Tauri"] },
   { key: "mexicoApi", name: "México API", img: "/projects/mexicoapi.webp", href: "https://mexico-api.devaleff.com/", role: "oss", tags: ["Node.js", "Express", "MySQL"] },
-  { key: "bni", name: "BNI Chiapas", img: "/projects/bni.webp", href: "https://bnimexico.com/es-MX/index", role: "lead", tags: ["Laravel", "Livewire", "MercadoPago"] },
-  { key: "drabere", name: "Dra. Bere", img: "/projects/drabere.webp", href: "https://drabere.com/", role: "lead" },
+  { key: "appinnova", name: "APPinnova", img: "/projects/appinnova.webp", role: "main", tags: ["Flutter", "Dart", "iOS", "Android"] },
+  { key: "expociencias", name: "ExpoCiencias", img: "/projects/expociencias.webp", role: "main", tags: ["Laravel", "MySQL", "Tailwind CSS", "PWA"] },
+  { key: "bni", name: "BNI Chiapas", img: "/projects/bni.webp", role: "lead", tags: ["Laravel", "Livewire", "MercadoPago"] },
+  { key: "drabere", name: "Dra. Bere", img: "/projects/drabere.webp", done: true, role: "lead" },
   { key: "fldch", name: "FLDCH", img: "/projects/fldch.webp", href: "https://fldch.edu.mx/", role: "lead" },
   { key: "inef", name: "INEF", img: "/projects/inef.webp", href: "https://inef.edu.mx/", role: "lead", tags: ["PHP", "Livewire"] },
   { key: "reichstag", name: "REICHSTAG", img: "/projects/reichstag.webp", href: "https://reichstag.com.mx/", role: "lead", tags: ["Next.js"] },
-  { key: "romo", name: "Romo Tours", img: "/projects/romo-tours.webp", href: "http://romotours.com/", role: "full", tags: ["PHP", "Livewire"] },
+  { key: "romo", name: "Romo Tours", img: "/projects/romo-tours.webp", done: true, role: "full", tags: ["PHP", "Livewire"] },
   { key: "rufino", name: "Rufino Tamayo", img: "/projects/rufino-tamayo.webp", href: "https://www.rufinotamayo.edu.mx/", role: "full", tags: ["PHP", "Livewire"] },
-  { key: "dbeef", name: "D BeefMax", img: "/projects/dbeefmax.webp", href: "https://dbeefmaxboutique.com/", role: "lead", tags: ["PHP", "Livewire"] },
-  { key: "pepiada", name: "Reina Pepiada", img: "/projects/reina-pepiada.webp", href: "https://reinapepiada.com.mx/", role: "lead", tags: ["PHP", "Livewire"] },
+  { key: "dbeef", name: "D BeefMax", img: "/projects/dbeefmax.webp", done: true, role: "lead", tags: ["PHP", "Livewire"] },
+  { key: "pepiada", name: "Reina Pepiada", img: "/projects/reina-pepiada.webp", done: true, role: "lead", tags: ["PHP", "Livewire"] },
   { key: "wax", name: "Wax Revolution", img: "/projects/wax-revolution.webp", href: "https://waxrevolution.com/", role: "back", tags: ["PHP", "Livewire"] },
 ];
 
@@ -82,12 +83,17 @@ const es = {
     navLabel: "Principal",
     themeLabel: "Cambiar tema",
     menuLabel: "Abrir menú",
-    githubLabel: (stars) => `GitHub, ${stars} estrellas`,
+    githubLabel: (stars) => (stars ? `GitHub, ${stars} estrellas` : "GitHub"),
+  },
+  notFound: {
+    seo: "Página no encontrada — Aleff Espinosa",
+    title: "Esta página no existe.",
+    home: "Ir al inicio",
   },
   seo: {
     title: "Aleff Espinosa — Cloud & DevOps · Arquitecto de Software",
     description:
-      "Diseño, despliego y opero software en AWS: arquitectura, CI/CD y seguridad. 30+ sistemas en producción. Tech Lead en Chiapas, México.",
+      "Diseño, despliego y opero software en AWS: arquitectura, CI/CD y seguridad. 30+ proyectos entregados. Tech Lead en Chiapas, México.",
     ogTitle: "Aleff Espinosa — De la idea a producción. Sin escalas.",
     ogDescription: "Cloud & DevOps · Arquitecto de software · Tech Lead.",
     ogLineA: "De la idea a producción.",
@@ -99,18 +105,23 @@ const es = {
     services: ["Cloud & DevOps en AWS", "Arquitectura de software", "Desarrollo web y móvil", "Liderazgo técnico"],
   },
   hero: {
-    eyebrow: "Arquitecto y Tech Lead en UNINNOVA",
-    hello1: "¡Hola!",
-    hello2: "Soy Aleff.",
-    words: ["Cloud & DevOps Engineer", "Arquitecto de software", "Full-Stack Laravel"],
+    eyebrow: "¡Hola! Soy Aleff, Tech Lead en UNINNOVA",
+    title1: "Arquitecto de software",
+    title2: "y DevOps en AWS.",
+    words: ["Laravel, Next.js y Flutter", "Despliegues automáticos", "Seguridad desde el diseño"],
     cta: "Contáctame",
     sub: "Diseño tu idea y la convierto en realidad, alojada en la nube. Pruebas, despliegues y automatización: todo lo que tu infraestructura necesita.",
     cta2: "Proyectos",
-    stats: { years: "años de experiencia", systems: "sistemas en producción", deadlines: "plazos cumplidos", certs: "certificaciones" },
+    stats: [
+      { n: "5+", l: "años de experiencia" },
+      { n: "30+", l: "proyectos entregados" },
+      { n: "5", l: "apps en App Store y Google Play" },
+      { n: "100K+", l: "consultas a México API en una semana" },
+    ],
   },
   clients: {
     label: "Han confiado en mi trabajo",
-    roles: { senior: "Desarrollador senior", lead: "Líder de proyecto · Desarrollador principal · Asesor" },
+    roles: { tech: "Tech Lead · Cloud & DevOps", senior: "Desarrollador senior", lead: "Líder de proyecto · Desarrollador principal · Asesor" },
     pause: "Pausar carrusel",
     play: "Reanudar carrusel",
   },
@@ -133,9 +144,9 @@ const es = {
     labels: { problem: "El reto", work: "Lo que hice", result: "El resultado" },
     items: [
       {
-        org: "UNINNOVA",
+        org: "Universidad privada",
         title: "Seguridad corregida de raíz, sin detener el servidor ni un segundo.",
-        problem: "Al construir las APIs de la app institucional realicé una auditoría de seguridad completa de los sistemas y encontré vulnerabilidades que un atacante podía aprovechar.",
+        problem: "Al construir las APIs de una app móvil realicé una auditoría de seguridad completa de los sistemas y encontré vulnerabilidades que un atacante podía aprovechar.",
         work: "Me reuní con el equipo y propuse un plan de 3 épicas separadas en etapas. Construí un entorno de staging para trabajar sin riesgo y corregí de raíz, sin parches, con pruebas automáticas y monitoreo de salud del servidor.",
         result: "Todo resuelto en menos de un mes: servicios actualizados y estables, mejoras medibles, despliegues y pruebas automatizados a producción y, de paso, un ahorro de casi el 50 % en AWS.",
         figures: [
@@ -173,11 +184,14 @@ const es = {
     sub: "Proyectos públicos desplegados en producción. El resto de mi trabajo está protegido por acuerdos de confidencialidad.",
     more: "Ver más",
     less: "Ver menos",
-    roles: { oss: "Open source", lead: "Líder técnico", full: "Full-Stack", back: "Backend" },
+    roles: { oss: "Open source", lead: "Líder técnico", main: "Desarrollador principal", full: "Full-Stack", back: "Backend" },
+    done: "Finalizado",
     alt: (name) => `Captura del proyecto ${name}`,
     lines: {
       luse: "Uso de Claude Code y Codex en el panel de Linux y la bandeja de Windows.",
       mexicoApi: "API abierta con datos postales y geográficos de todo México.",
+      appinnova: "App institucional de UNINNOVA: horario, calificaciones, estado de cuenta y avisos.",
+      expociencias: "Evaluación de proyectos científicos en vivo: jueces sin conexión, rankings y ceremonia de premiación.",
       bni: "Membresías, pagos con MercadoPago y reportes para 100+ miembros.",
       drabere: "Sitio y panel que administra el 100 % del contenido de la clínica.",
       fldch: "Plataforma de la Facultad Libre de Derecho de Chiapas, con SEO.",
@@ -194,7 +208,7 @@ const es = {
   career: {
     title: "Trayectoria.",
     hint: "Elige una etapa para ver mi rol y resultados.",
-    certsTitle: "Certificaciones",
+    certsTitle: "Cursos y certificaciones",
     certWip: "En proceso",
     items: [
       {
@@ -207,11 +221,11 @@ const es = {
         summary: "Dirijo el desarrollo y la nube de una universidad con miles de alumnos: arquitectura, infraestructura en AWS, despliegues y seguridad.",
         results: [
           "Diseño, desarrollo, despliegue e integración de 4 proyectos internos nuevos",
-          "Mantenimiento, auditoría, mejora y corrección de 3 proyectos existentes",
+          "Mantenimiento y mejora de 3 proyectos existentes",
           "Entorno de staging en AWS, espejo fiel de producción",
           "Despliegue automático de 3 aplicaciones con GitHub Actions",
           "App institucional en Flutter con API REST en Laravel y OpenAPI",
-          "7,000+ transacciones de 4 pasarelas auditadas: 33 fallas detectadas",
+          "Auditoría de 7,000+ transacciones de 4 pasarelas de pago",
         ],
       },
       {
@@ -250,7 +264,7 @@ const es = {
         sw: "sucursales",
         summary: "Desarrollé y optimicé la plataforma que la empresa opera a diario en sus sucursales.",
         results: [
-          "−62 % en el tiempo de carga del módulo de productos (400 → 150 ms)",
+          "−62 % en el tiempo de carga del módulo de productos (de 400 a 150 ms)",
           "Plataforma operada a diario en 4 sucursales",
           "QA, despliegues y CI/CD con GitHub bajo MVC y SOLID",
         ],
@@ -269,6 +283,17 @@ const es = {
         ],
       },
     ],
+  },
+  cv: {
+    file: "aleff-espinosa-cv-es.pdf",
+    title: "CV de Aleff Espinosa Córdova",
+    place: "Tuxtla Gutiérrez, Chiapas, México · Remoto",
+    profile: "Perfil",
+    profileText: "Diseño, despliego y opero software en AWS, y dirijo a los equipos que lo construyen. 30+ proyectos entregados y 5 apps publicadas en App Store y Google Play.",
+    experience: "Experiencia",
+    projects: "Proyectos de código abierto",
+    skills: "Tecnologías",
+    education: "Educación",
   },
   footer: {
     tagline: "Cloud & DevOps · Arquitecto de software. Tuxtla Gutiérrez, Chiapas · remoto.",
@@ -291,8 +316,13 @@ const es = {
     okTitle: "¡Mensaje enviado!",
     okText: "Gracias por escribir. Te respondo pronto.",
     errTitle: "No se pudo enviar",
-    errText: "Inténtalo de nuevo o escríbeme a dev.aleffec@gmail.com.",
+    errText: "Inténtalo de nuevo o escríbeme por LinkedIn.",
     close: "Cerrar aviso",
+    showMail: "Mostrar mi correo",
+    write: "Escríbeme",
+    cv: "Descargar CV",
+    whatsappText: "Hola, Aleff. Vi tu portafolio y quiero platicar contigo.",
+    agenda: "Agendar llamada",
   },
 };
 
@@ -313,12 +343,16 @@ const en = {
     navLabel: "Main",
     themeLabel: "Toggle theme",
     menuLabel: "Open menu",
-    githubLabel: (stars) => `GitHub, ${stars} stars`,
+    githubLabel: (stars) => (stars ? `GitHub, ${stars} stars` : "GitHub"),
+  },
+  notFound: {
+    title: "This page doesn’t exist.",
+    home: "Go to home",
   },
   seo: {
     title: "Aleff Espinosa — Cloud & DevOps Engineer · Software Architect",
     description:
-      "I design, ship and run software on AWS: architecture, CI/CD and security. 30+ systems in production. Tech Lead in Mexico, working remote.",
+      "I design, ship and run software on AWS: architecture, CI/CD and security. 30+ projects delivered. Tech Lead in Mexico, working remote.",
     ogTitle: "Aleff Espinosa — From idea to production. Non-stop.",
     ogDescription: "Cloud & DevOps · Software architect · Tech Lead.",
     ogLineA: "From idea to production.",
@@ -330,18 +364,23 @@ const en = {
     services: ["Cloud & DevOps on AWS", "Software architecture", "Web and mobile development", "Technical leadership"],
   },
   hero: {
-    eyebrow: "Architect & Tech Lead at UNINNOVA",
-    hello1: "Hi!",
-    hello2: "I’m Aleff.",
-    words: ["Cloud & DevOps Engineer", "Software architect", "Full-Stack Laravel"],
+    eyebrow: "Hi! I’m Aleff, Tech Lead at UNINNOVA",
+    title1: "Software architect",
+    title2: "& DevOps on AWS.",
+    words: ["Laravel, Next.js and Flutter", "Automated deployments", "Security by design"],
     cta: "Contact me",
     sub: "I design your idea and turn it into reality, hosted in the cloud. Testing, deployments and automation: everything your infrastructure needs.",
     cta2: "Projects",
-    stats: { years: "years of experience", systems: "systems in production", deadlines: "deadlines met", certs: "certifications" },
+    stats: [
+      { n: "5+", l: "years of experience" },
+      { n: "30+", l: "projects delivered" },
+      { n: "5", l: "apps on App Store and Google Play" },
+      { n: "100K+", l: "México API queries in one week" },
+    ],
   },
   clients: {
     label: "Trusted by",
-    roles: { senior: "Senior developer", lead: "Project lead · Lead developer · Advisor" },
+    roles: { tech: "Tech Lead · Cloud & DevOps", senior: "Senior developer", lead: "Project lead · Lead developer · Advisor" },
     pause: "Pause carousel",
     play: "Resume carousel",
   },
@@ -364,9 +403,9 @@ const en = {
     labels: { problem: "The challenge", work: "What I did", result: "The result" },
     items: [
       {
-        org: "UNINNOVA",
+        org: "Private university",
         title: "Security fixed at the root, without stopping the server for a second.",
-        problem: "While building the APIs for the institutional app, I ran a full security audit of the systems and found vulnerabilities an attacker could exploit.",
+        problem: "While building the APIs for a mobile app, I ran a full security audit of the systems and found vulnerabilities an attacker could exploit.",
         work: "I met with the team and proposed a plan of 3 separate epics, delivered in stages. I built a staging environment to work without risk and fixed every issue at the root, not with patches, adding automated tests and server health monitoring.",
         result: "Everything was solved in under a month: updated, stable services, measurable improvements, automated testing and deployments to production and, along the way, nearly 50% savings on AWS.",
         figures: [
@@ -404,11 +443,14 @@ const en = {
     sub: "Public projects deployed to production. The rest of my work is covered by confidentiality agreements.",
     more: "Show more",
     less: "Show less",
-    roles: { oss: "Open source", lead: "Tech lead", full: "Full-Stack", back: "Backend" },
+    roles: { oss: "Open source", lead: "Tech lead", main: "Lead developer", full: "Full-Stack", back: "Backend" },
+    done: "Completed",
     alt: (name) => `${name} project screenshot`,
     lines: {
       luse: "Claude Code and Codex usage in the Linux panel and the Windows tray.",
       mexicoApi: "Open API with postal and geographic data for all of Mexico.",
+      appinnova: "UNINNOVA's institutional app: schedule, grades, account balance and notices.",
+      expociencias: "Live judging for science fair projects: offline scoring, rankings and awards ceremony.",
       bni: "Memberships, MercadoPago payments and reports for 100+ members.",
       drabere: "Website and panel that manages 100% of the clinic's content.",
       fldch: "Platform for Facultad Libre de Derecho de Chiapas, with SEO.",
@@ -425,7 +467,7 @@ const en = {
   career: {
     title: "Career.",
     hint: "Pick a stage to see my role and results.",
-    certsTitle: "Certifications",
+    certsTitle: "Courses and certifications",
     certWip: "In progress",
     items: [
       {
@@ -438,11 +480,11 @@ const en = {
         summary: "I lead development and cloud for a university with thousands of students: architecture, AWS infrastructure, deployments and security.",
         results: [
           "Design, development, deployment and integration of 4 new internal projects",
-          "Maintenance, auditing, improvement and fixes for 3 existing projects",
+          "Maintenance and improvement of 3 existing projects",
           "Staging environment on AWS that mirrors production",
           "Automated deployments for 3 applications with GitHub Actions",
           "Institutional Flutter app with a Laravel REST API and OpenAPI",
-          "7,000+ transactions from 4 payment gateways audited: 33 flaws found",
+          "Audit of 7,000+ transactions from 4 payment gateways",
         ],
       },
       {
@@ -481,7 +523,7 @@ const en = {
         sw: "branches",
         summary: "I built and optimized the platform the company runs every day across its branches.",
         results: [
-          "−62% load time in the products module (400 → 150 ms)",
+          "−62% load time in the products module (from 400 to 150 ms)",
           "Platform used daily across 4 branches",
           "QA, deployments and CI/CD with GitHub under MVC and SOLID",
         ],
@@ -500,6 +542,17 @@ const en = {
         ],
       },
     ],
+  },
+  cv: {
+    file: "aleff-espinosa-cv-en.pdf",
+    title: "Aleff Espinosa Córdova, résumé",
+    place: "Tuxtla Gutiérrez, Chiapas, Mexico · Remote",
+    profile: "Profile",
+    profileText: "I design, ship and run software on AWS, and lead the teams that build it. 30+ projects delivered and 5 apps published on App Store and Google Play.",
+    experience: "Experience",
+    projects: "Open source projects",
+    skills: "Technologies",
+    education: "Education",
   },
   footer: {
     tagline: "Cloud & DevOps · Software architect. Tuxtla Gutiérrez, Mexico · remote.",
@@ -522,8 +575,13 @@ const en = {
     okTitle: "Message sent!",
     okText: "Thanks for reaching out. I’ll reply soon.",
     errTitle: "Couldn’t send it",
-    errText: "Try again or email me at dev.aleffec@gmail.com.",
+    errText: "Try again or message me on LinkedIn.",
     close: "Close notice",
+    showMail: "Show my email",
+    write: "Write to me",
+    cv: "Download résumé",
+    whatsappText: "Hi Aleff, I saw your portfolio and I’d like to talk.",
+    agenda: "Book a call",
   },
 };
 

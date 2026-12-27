@@ -19,7 +19,10 @@ pnpm dev
 
 - Textos en español e inglés, proyectos, clientes y trayectoria en `src/content/site.js`.
 - `/` sirve la versión en español y `/en` la versión en inglés.
-- Testimonios en `why.testimonials` de cada idioma: `{ text, who, role, logo }`.
+- Testimonios en `quotes.items` de cada idioma: `{ text, who, role, logo }`.
+- WhatsApp (`52` + número) y agenda en `LINKS`; vacíos no se muestran.
+- El CV en PDF se genera al compilar con esos mismos textos (`src/lib/cv.jsx`).
+- El correo vive en `src/app/api/contacto/route.js` y solo se entrega tras resolver el captcha (ALTCHA).
 - Las estrellas de GitHub se consultan al compilar y se refrescan cada 24 h (`src/lib/github.js`).
 - Imágenes en `public/projects` y `public/experience`.
 - Colores y estilos en `src/app/globals.css` (`:root` y `:root.dark`).

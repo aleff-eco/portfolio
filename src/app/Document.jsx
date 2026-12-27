@@ -8,7 +8,7 @@ const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap"
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const oswald = Oswald({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-oswald", display: "swap", preload: false });
 
-export const viewport = {
+export const siteViewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
@@ -17,7 +17,7 @@ export const viewport = {
   ],
 };
 
-export const metadata = {
+export const siteMetadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: "Aleff Espinosa",
   authors: [{ name: "Aleff Espinosa Córdova", url: SITE_URL }],
@@ -25,16 +25,11 @@ export const metadata = {
   publisher: "Aleff Espinosa Córdova",
   category: "technology",
   formatDetection: { telephone: false },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 },
-  },
 };
 
-export default function RootLayout({ children }) {
+export function Document({ lang, children }) {
   return (
-    <html lang="es-MX" className={`${sora.variable} ${inter.variable} ${oswald.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${sora.variable} ${inter.variable} ${oswald.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

@@ -1,3 +1,5 @@
+import { randomBytes } from "node:crypto";
+
 const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -9,6 +11,9 @@ const securityHeaders = [
 const nextConfig = {
   allowedDevOrigins: ["192.168.31.*"],
   poweredByHeader: false,
+  agentRules: false,
+  env: { CAPTCHA_SECRET: randomBytes(32).toString("hex") },
+  experimental: { globalNotFound: true },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

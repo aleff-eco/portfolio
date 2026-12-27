@@ -16,10 +16,10 @@ export async function Site({ locale }) {
   const t = content[locale];
   const github = await getGithubStats();
   const p = t.projects;
-  const projects = p.items.map((item) => ({ ...item, role: p.roles[item.role], alt: p.alt(item.name), line: p.lines[item.key] }));
+  const projects = p.items.map((item) => ({ ...item, role: item.done ? `${p.roles[item.role]} · ${p.done}` : p.roles[item.role], alt: p.alt(item.name), line: p.lines[item.key] }));
 
   return (
-    <div lang={locale}>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(locale)) }} />
       <Header t={t} stars={github.stars} />
       <main>
@@ -29,10 +29,10 @@ export async function Site({ locale }) {
         <Cases c={t.cases} />
         <Services s={t.services} />
         <Career c={t.career} />
-        <Contact c={t.contact} />
+        <Contact c={t.contact} cv={t.cv} lang={t.locale} />
       </main>
       <Footer t={t} />
       <ContactFab label={t.hero.cta} />
-    </div>
+    </>
   );
 }

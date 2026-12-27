@@ -1,4 +1,4 @@
-const FALLBACK = { stars: 100 };
+const FALLBACK = { stars: null };
 
 export async function getGithubStats() {
   try {

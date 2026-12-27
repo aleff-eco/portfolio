@@ -2,8 +2,9 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { content } from "@/content/site";
+import { waves } from "@/lib/waves";
 
-export const ogSize = { width: 1200, height: 630 };
+const ogSize = { width: 1200, height: 630 };
 
 const font = (pkg, file) => readFile(join(process.cwd(), "node_modules", "@fontsource", pkg, "files", file));
 
@@ -12,7 +13,7 @@ const C = {
   paper: "#fafcfe",
   ink: "#151d2a",
   ink2: "#4e5662",
-  hair: "#c9ced5",
+  wave: "#aeb9da",
   blue: "#2b439d",
   blueHi: "#4461be",
   blueDeep: "#13236e",
@@ -40,16 +41,11 @@ export async function renderOg(locale) {
   return new ImageResponse(
     (
       <div style={{ position: "relative", display: "flex", width: "100%", height: "100%", background: C.bg, color: C.ink, fontFamily: "Sora" }}>
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            backgroundImage: `linear-gradient(90deg, ${C.hair} 1px, transparent 1px)`,
-            backgroundSize: "100px 100%",
-            opacity: 0.55,
-          }}
-        />
+        <svg width={1980} height={1980} viewBox="-900 -900 1800 1800" style={{ position: "absolute", left: -70, top: -675 }}>
+          {waves.map((w) => (
+            <path key={w.apex} d={w.d} fill="none" stroke={C.wave} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={w.dashed ? "2 14" : "none"} opacity={w.opacity} />
+          ))}
+        </svg>
         <div style={{ position: "absolute", left: 72, top: 64, bottom: 60, width: 640, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontFamily: "Oswald", fontSize: 22, letterSpacing: 2, textTransform: "uppercase", color: C.ink2 }}>
             <div style={{ width: 14, height: 14, borderRadius: 999, background: C.blue, boxShadow: `0 0 0 6px rgba(43,67,157,.2)` }} />

@@ -35,7 +35,6 @@ export const Github = (p) => (
   />
 );
 
-
 export function LogoMark({ className }) {
   return (
     <svg className={className} viewBox="0 0 400 400" aria-hidden="true">
@@ -44,9 +43,9 @@ export function LogoMark({ className }) {
   );
 }
 
-export function Scribble({ className }) {
+export function Scribble() {
   return (
-    <svg className={`scribble ${className ?? ""}`} aria-hidden="true" viewBox="0 0 300 24" preserveAspectRatio="none">
+    <svg className="scribble" aria-hidden="true" viewBox="0 0 300 24" preserveAspectRatio="none">
       <path pathLength="1" d="M4 14 C 60 4, 140 22, 296 8" />
     </svg>
   );

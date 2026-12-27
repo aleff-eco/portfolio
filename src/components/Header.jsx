@@ -28,7 +28,7 @@ export function Header({ t, stars }) {
         <div className="hdr-actions">
           <a href={LINKS.github} className="chip3d hide-xs" aria-label={t.ui.githubLabel(stars)} target="_blank" rel="noopener noreferrer">
             <Github />
-            <span className="caps">{stars}★</span>
+            {stars && <span className="caps">{stars}★</span>}
           </a>
           <LangSwitch locale={t.locale} label={t.other.label} />
           <ThemeToggle label={t.ui.themeLabel} />

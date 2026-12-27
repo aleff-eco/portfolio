@@ -22,10 +22,11 @@ export function Marquee({ clients, roles, label, pause, play }) {
     let pos = el.scrollLeft;
     let holding = false;
     let resume = 0;
-    const lap = () => {
-      const items = el.querySelectorAll("li");
-      return items[clients.length].offsetLeft - items[0].offsetLeft;
-    };
+    let width = 0;
+    const items = el.querySelectorAll("li");
+    const resize = new ResizeObserver(() => {
+      width = items[clients.length].offsetLeft - items[0].offsetLeft;
+    });
     const hold = () => {
       holding = true;
       clearTimeout(resume);
@@ -39,7 +40,6 @@ export function Marquee({ clients, roles, label, pause, play }) {
     };
     const onScroll = () => {
       if (!holding) return;
-      const width = lap();
       if (el.scrollLeft > width) el.scrollLeft -= width;
       else if (el.scrollLeft < 1) el.scrollLeft += width;
     };
@@ -47,7 +47,6 @@ export function Marquee({ clients, roles, label, pause, play }) {
       const dt = last ? Math.min(now - last, 64) : 0;
       last = now;
       if (!holding && !stopped.current) {
-        const width = lap();
         pos += dt * 0.04;
         if (pos >= width) pos -= width;
         el.scrollLeft = pos;
@@ -65,9 +64,17 @@ export function Marquee({ clients, roles, label, pause, play }) {
     el.addEventListener("focusin", hold);
     el.addEventListener("focusout", blur);
     el.addEventListener("scroll", onScroll, { passive: true });
-    frame = requestAnimationFrame(tick);
+    resize.observe(el);
+    const visible = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (entry.isIntersecting) frame = requestAnimationFrame(tick);
+    });
+    visible.observe(el);
     return () => {
       cancelAnimationFrame(frame);
+      resize.disconnect();
+      visible.disconnect();
       clearTimeout(resume);
       el.removeEventListener("pointerenter", enter);
       el.removeEventListener("pointerleave", leave);

@@ -38,7 +38,10 @@ export function Footer({ t }) {
             <p className="foot-h">{f.contact}</p>
             <ul>
               <li>
-                <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
+                <a href="#contacto">{t.contact.write}</a>
+              </li>
+              <li>
+                <a href={`/cv/${t.cv.file}`} download>{t.contact.cv}</a>
               </li>
               <li>
                 <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">

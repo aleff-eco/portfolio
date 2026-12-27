@@ -8,6 +8,11 @@ export function buildMetadata(locale) {
     title: { absolute: t.seo.title },
     description: t.seo.description,
     alternates: { canonical: t.path, languages },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 },
+    },
     openGraph: {
       type: "profile",
       url: t.path,
@@ -18,6 +23,7 @@ export function buildMetadata(locale) {
       description: t.seo.ogDescription,
       firstName: "Aleff",
       lastName: "Espinosa Córdova",
+      images: [{ url: `${SITE_URL}${locale === "es" ? "" : t.path}/opengraph-image`, width: 1200, height: 630, alt: t.seo.ogAlt, type: "image/png" }],
     },
     twitter: {
       card: "summary_large_image",
@@ -29,7 +35,7 @@ export function buildMetadata(locale) {
 
 export function buildJsonLd(locale) {
   const t = content[locale];
-  const url = `${SITE_URL}${t.path === "/" ? "/" : t.path}`;
+  const url = `${SITE_URL}${t.path}`;
   const person = `${SITE_URL}/#person`;
   const inLanguage = locale === "es" ? "es-MX" : "en";
 
@@ -44,7 +50,6 @@ export function buildJsonLd(locale) {
       jobTitle: t.seo.jobTitle,
       description: t.seo.personDescription,
       url: SITE_URL,
-      email: `mailto:${LINKS.email}`,
       image: `${SITE_URL}/opengraph-image`,
       address: {
         "@type": "PostalAddress",
@@ -93,7 +98,6 @@ export function buildJsonLd(locale) {
       name: "Aleff Espinosa · Cloud & DevOps",
       url: SITE_URL,
       image: `${SITE_URL}/opengraph-image`,
-      email: LINKS.email,
       founder: { "@id": person },
       areaServed: [{ "@type": "Country", name: "México" }, "Remote"],
       address: {
