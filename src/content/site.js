@@ -12,6 +12,8 @@ export const clients = [
   { name: "UNINNOVA · Universidad del País Innova", logo: "/experience/uninnova.webp", role: "tech" },
   { name: "Encuentro de Saberes · Ciencias 26", logo: "/experience/ciencias26.webp", role: "senior" },
   { name: "KUXPRO", logo: "/experience/kuxpro.svg", href: "https://kuxpro.mx/", role: "lead" },
+  { name: "MyRo", logo: "/experience/myro.svg" },
+  { name: "BeLink", logo: "/experience/belink.svg" },
   { name: "BNI Chiapas", logo: "/experience/bni-chiapas.webp" },
   { name: "FLDCH", logo: "/experience/FLDCH.webp", href: "https://fldch.edu.mx/" },
   { name: "INEF", logo: "/experience/INEF-BLACK.webp", href: "https://inef.edu.mx/" },
@@ -175,7 +177,7 @@ const es = {
     title: "Testimonios.",
     sub: "Lo que dicen quienes ya trabajaron conmigo.",
     items: [
-      { text: "El sistema es excelente: resolvimos toda la gestión con una sola aplicación.", who: "Encuentro de Saberes · Ciencias 26", role: "Gestor de sede Chiapas", logo: "/experience/ciencias26.webp" },
+      { text: "El sistema es excelente: resolvimos toda la gestión de ExpoCiencias Chiapas con una sola aplicación.", who: "Encuentro de Saberes · Ciencias 26", role: "Gestor de sede Chiapas", logo: "/experience/ciencias26.webp" },
       { text: "Tengo la visión de un proyecto para crecer junto a las escuelas de México, y con el inge ya vemos avance real.", who: "KUXPRO", role: "Propietario", logo: "/experience/kuxpro-mark.svg" },
     ],
   },
@@ -424,7 +426,7 @@ const en = {
     title: "Testimonials.",
     sub: "What people who have worked with me say.",
     items: [
-      { text: "The system is excellent: we solved all of our management with a single app.", who: "Encuentro de Saberes · Ciencias 26", role: "Chiapas venue manager", logo: "/experience/ciencias26.webp" },
+      { text: "The system is excellent: we ran everything for ExpoCiencias Chiapas with a single app.", who: "Encuentro de Saberes · Ciencias 26", role: "Chiapas venue manager", logo: "/experience/ciencias26.webp" },
       { text: "I have a vision for a project that grows alongside Mexico's schools, and with Aleff we're already seeing real progress.", who: "KUXPRO", role: "Owner", logo: "/experience/kuxpro-mark.svg" },
     ],
   },
